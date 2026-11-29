@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 import time
 from pathlib import Path
 from typing import Protocol
@@ -24,7 +25,21 @@ class Shop(Protocol):
 
 
 def _tokens(text: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if len(t) > 1}
+    # 去掉重音再切词：否则 "sésamo" 会被切成 "s" + "samo"，搜不到西语商品名
+    text = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+    return {t for t in re.findall(r"[a-z0-9]+", text) if len(t) > 1}
+
+
+def _stem(t: str) -> str:
+    # 极简词干：只比前 5 个字母，单复数（juguete / juguetes, collar / collares）就能对上
+    return t[:5]
+
+
+def _match_score(query_tokens: set[str], p: dict) -> int:
+    q = {_stem(t) for t in query_tokens}
+    title = {_stem(t) for t in _tokens(p["title"] + " " + " ".join(p.get("tags", [])))}
+    rest = {_stem(t) for t in _tokens(p.get("product_type", "") + " " + p.get("description", ""))}
+    return 3 * len(q & title) + len(q & rest)
 
 
 def _normalize_order_number(n: str) -> str:
@@ -184,11 +199,16 @@ class ShopifyShop:
 
     def search_products(self, query: str, limit: int = 5) -> list[dict]:
         q = """query($q: String, $n: Int!) { products(first: $n, query: $q) { nodes { %s } } }""" % self.PRODUCT_FIELDS
-        words = " OR ".join(sorted(_tokens(query)))
+        toks = _tokens(query)
+        # 前缀匹配（juguete* 能搜到 "juguetes"），多取一些候选，再按标题/标签命中数在本地重新排序：
+        # Shopify 自带的相关度排序会把描述里顺带提到关键词的商品排在前面
+        words = " OR ".join(f"{t}*" if len(t) >= 4 else t for t in sorted(toks))
         # 只查上架商品：已归档 / 草稿的商品不推荐给顾客
         search = f"status:active AND ({words})" if words else "status:active"
-        nodes = self._gql(q, {"q": search, "n": limit})["products"]["nodes"]
-        return [_summary(self._to_internal(n)) for n in nodes]
+        nodes = self._gql(q, {"q": search, "n": max(limit * 5, 25)})["products"]["nodes"]
+        products = [self._to_internal(n) for n in nodes]
+        products.sort(key=lambda p: -_match_score(toks, p))
+        return [_summary(p) for p in products[:limit]]
 
     def get_product(self, product_id: str) -> dict | None:
         q = """query($id: ID!) { product(id: $id) { %s } }""" % self.PRODUCT_FIELDS

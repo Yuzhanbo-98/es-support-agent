@@ -95,8 +95,9 @@ SUMMARY_ZH = {"type": "string",
 
 TOOLS: list[Tool] = [
     Tool("search_products",
-         "Search the store catalog. The catalog is in English, so translate the customer's need into "
-         "short English keywords (e.g. 'linen dress', 'running shoes').",
+         "Search the store catalog with 1-3 short keywords. Product titles may be in Spanish or English: "
+         "search first with the customer's own Spanish words (e.g. 'peluche', 'correa'); if nothing "
+         "matches, search again with English keywords (e.g. 'plush', 'leash').",
          _obj({"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 10}}, ["query"]),
          search_products),
     Tool("get_product_details",

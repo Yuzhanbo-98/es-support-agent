@@ -29,6 +29,7 @@
     '.esa-me{align-self:flex-end;background:#111;color:#fff}' +
     '.esa-bot{align-self:flex-start;background:#f1f1f1}' +
     '.esa-seller{align-self:flex-start;background:#e7f6ee;border:1px solid #b7e4c7}' +
+    '.esa-b a{color:inherit;text-decoration:underline;word-break:break-all}' +
     '#esa-f{display:flex;border-top:1px solid #eee;margin:0}' +
     '#esa-q{flex:1;border:0;padding:12px;font:inherit;outline:none;min-width:0}' +
     '#esa-f button{border:0;background:#fff;padding:0 14px;cursor:pointer;font-weight:600;color:#111}';
@@ -52,13 +53,29 @@
   var log = box.querySelector('#esa-log');
   var input = box.querySelector('#esa-q');
 
+  // 模型回复里常带 **加粗** 和链接：先转义 HTML，再只放行这两种格式
+  function fmt(text) {
+    var esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+      .replace(/(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, '<a href="$1" target="_blank" rel="noopener nofollow">$1</a>');
+  }
+
+  function setText(d, text, who) {
+    if (who === 'me') d.textContent = text; else d.innerHTML = fmt(text);
+  }
+
   function add(text, who) {
     var d = document.createElement('div');
     d.className = 'esa-b esa-' + who;
-    d.textContent = text;
+    setText(d, text, who);
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
     return d;
+  }
+
+  // 长回复：滚到能看到这条回复的开头，而不是直接跳到最底部
+  function reveal(d) {
+    log.scrollTop = Math.min(log.scrollHeight, Math.max(0, d.offsetTop - log.offsetTop - 8));
   }
 
   function setCid(v) {
@@ -117,7 +134,8 @@
       })
       .then(function (data) {
         setCid(data.conversation_id);
-        wait.textContent = data.reply;
+        setText(wait, data.reply, 'bot');
+        reveal(wait.previousSibling || wait);
         shown += 2;
       })
       .catch(function (e) {

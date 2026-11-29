@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import html
+import re
 import json
 import os
 import secrets
@@ -155,6 +156,11 @@ def create_app(cfg: Config | None = None, *, llm: LLM | None = None, shop: Shop 
     return app
 
 
+def _md(text: str) -> str:
+    """对话原文里模型写的 **加粗**：先转义 HTML，再显示成粗体，而不是原样的星号。"""
+    return re.sub(r"\*\*([^*\n]+)\*\*", r"<b>\1</b>", html.escape(text or ""))
+
+
 def _fmt_time(ts: float | None) -> str:
     return time.strftime("%m-%d %H:%M", time.localtime(ts)) if ts else ""
 
@@ -166,7 +172,7 @@ def render_admin(store: Store) -> str:
     for t in store.tickets():
         payload = json.loads(t["payload"] or "{}")
         transcript = "".join(
-            f"<div class='m {e(m['role'])}'><b>{ {'customer': '顾客', 'agent': 'Agent', 'seller': '卖家'}.get(m['role'], m['role']) }：</b>{e(m['content'])}</div>"
+            f"<div class='m {e(m['role'])}'><b>{ {'customer': '顾客', 'agent': 'Agent', 'seller': '卖家'}.get(m['role'], m['role']) }：</b>{_md(m['content'])}</div>"
             for m in store.messages(t["conversation_id"]))
         actions = ""
         if t["status"] == "pending":
