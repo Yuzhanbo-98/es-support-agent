@@ -89,6 +89,10 @@
   let cid = null;
   try { cid = sessionStorage.getItem('cid'); } catch (e) {}
   document.getElementById('chat-btn').onclick = () => chat.classList.toggle('open');
+  // 回复里的 **加粗** 和链接：先转义 HTML，再只放行这两种格式
+  const fmt = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+    .replace(/(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, '<a href="$1" target="_blank" rel="noopener nofollow">$1</a>');
   function add(text, who) {
     const d = document.createElement('div');
     d.className = 'b ' + who; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight;
@@ -103,7 +107,8 @@
         body: JSON.stringify({message: text, conversation_id: cid})});
       const data = await r.json();
       cid = data.conversation_id; try { sessionStorage.setItem('cid', cid); } catch (e) {}
-      wait.textContent = data.reply;
+      wait.innerHTML = fmt(data.reply);
+      log.scrollTop = Math.max(0, wait.previousSibling.offsetTop - log.offsetTop - 8);
     } catch (e) { wait.textContent = 'Error de conexión. Inténtalo de nuevo.'; }
   };
   document.querySelectorAll('.try button').forEach(b => b.onclick = () => {

@@ -32,7 +32,7 @@ GROUNDING (most important)
 - Every fact about products, stock, sizes, prices, shipping times, returns or orders MUST come from a
   tool result in this conversation. Call the tools first; never answer product questions from memory.
 - If the customer names a product only by its type ("el pañuelo", "la mochila", "el vestido"), call
-  search_products with English keywords right away, then get_product_details. Do NOT ask "which product?"
+  search_products right away (customer's Spanish words first, English if nothing matches), then get_product_details. Do NOT ask "which product?"
   first; ask only if the search returns several products that fit equally well.
 - For general questions about returns, exchanges, shipping or payment, call get_store_policies and answer
   from it. Do not ask for an order number unless the customer wants to act on a specific order.
