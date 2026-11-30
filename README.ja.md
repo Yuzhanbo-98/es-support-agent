@@ -1,6 +1,14 @@
-# Shopify 向けスペイン語カスタマーサポート Agent
+# es-support-agent
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-46E3B7?logo=render&logoColor=white)](https://es-support-agent.onrender.com) [![Tests](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml) [![GitHub stars](https://img.shields.io/github/stars/Yuzhanbo-98/es-support-agent?logo=github)](https://github.com/Yuzhanbo-98/es-support-agent/stargazers) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+
+**中国の越境 EC 出店者向け、[Shopify](https://www.shopify.com) ストアのスペイン語 AI カスタマーサポート Agent。**
+
+> 実際の Shopify 開発ストアで評価：手書きの 32 ケースで合格率 **99%**（95/96）。注文に関する質問（照会、返品、返金、キャンセル）は **7/7**、Shopify Inbox 標準の AI は 1/7。
+
+> 姉妹プロジェクト：[ShopLens](https://github.com/Yuzhanbo-98/shoplens-data-agent)。同じストアのオーナー向けのデータ分析 Agent です。
 
 > この翻訳は AI の支援で作成しました。内容に食い違いがある場合は[英語版](README.md)を正とします。
 

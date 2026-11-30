@@ -1,6 +1,14 @@
-# Испаноязычный агент поддержки клиентов для Shopify
+# es-support-agent
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-46E3B7?logo=render&logoColor=white)](https://es-support-agent.onrender.com) [![Tests](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml) [![GitHub stars](https://img.shields.io/github/stars/Yuzhanbo-98/es-support-agent?logo=github)](https://github.com/Yuzhanbo-98/es-support-agent/stargazers) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+
+**Испаноязычный ИИ-агент поддержки клиентов для магазинов [Shopify](https://www.shopify.com) китайских продавцов, торгующих за рубежом.**
+
+> Оценка в реальном магазине для разработки Shopify: **99%** пройденных из 32 вручную написанных случаев (95/96). По вопросам о заказах (статус, возврат товара, возврат денег, отмена) — **7/7**, у встроенного ИИ Shopify Inbox — 1/7.
+
+> Родственный проект: [ShopLens](https://github.com/Yuzhanbo-98/shoplens-data-agent) — агент для анализа данных для владельца того же магазина.
 
 > Перевод сделан с помощью ИИ. При расхождениях основной считается [английская версия](README.md).
 

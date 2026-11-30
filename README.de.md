@@ -1,6 +1,14 @@
-# Spanischsprachiger Kundenservice-Agent für Shopify
+# es-support-agent
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-46E3B7?logo=render&logoColor=white)](https://es-support-agent.onrender.com) [![Tests](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml) [![GitHub stars](https://img.shields.io/github/stars/Yuzhanbo-98/es-support-agent?logo=github)](https://github.com/Yuzhanbo-98/es-support-agent/stargazers) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+
+**Ein spanischsprachiger KI-Kundenservice-Agent für [Shopify](https://www.shopify.com)-Shops chinesischer Cross-Border-Händler.**
+
+> Evaluiert in einem echten Shopify-Entwicklungsshop: **99 %** Erfolgsquote bei 32 handgeschriebenen Fällen (95/96). Bei Bestellfragen (Abfrage, Rücksendung, Erstattung, Stornierung) **7/7**, die integrierte KI von Shopify Inbox 1/7.
+
+> Schwesterprojekt: [ShopLens](https://github.com/Yuzhanbo-98/shoplens-data-agent), ein Datenanalyse-Agent für den Inhaber desselben Shops.
 
 > Diese Übersetzung wurde mit KI-Unterstützung erstellt. Bei Abweichungen gilt die [englische Fassung](README.md).
 

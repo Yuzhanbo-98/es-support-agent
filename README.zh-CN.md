@@ -1,6 +1,14 @@
-# 西语客服 Agent · MVP
+# es-support-agent
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-46E3B7?logo=render&logoColor=white)](https://es-support-agent.onrender.com) [![Tests](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml) [![GitHub stars](https://img.shields.io/github/stars/Yuzhanbo-98/es-support-agent?logo=github)](https://github.com/Yuzhanbo-98/es-support-agent/stargazers) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+
+**面向中国跨境卖家的 [Shopify](https://www.shopify.com) 西语 AI 客服 Agent。**
+
+> 在真实 Shopify 开发店上评测：32 条手写用例通过率 **99%**（95/96）。订单类问题（查询、退货、退款、取消）**7/7**，Shopify Inbox 自带的 AI 是 1/7。
+
+> 姊妹项目：[ShopLens](https://github.com/Yuzhanbo-98/shoplens-data-agent)，给同一家店的店主用的数据分析 Agent。
 
 这是给 Shopify 上中国卖家用的 AI 客服。顾客用西班牙语（包括西班牙、拉美的说法和英西混用）提问时，Agent 会实时读取店铺数据来回答，内容覆盖商品细节、尺码、库存、物流、退换货政策和订单状态。退款、退货、取消订单这类请求不会自动执行，而是生成工单，卖家在中文后台审批后才处理。
 

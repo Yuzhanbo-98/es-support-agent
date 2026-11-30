@@ -1,6 +1,14 @@
-# Agente de atendimento ao cliente em espanhol para Shopify
+# es-support-agent
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-46E3B7?logo=render&logoColor=white)](https://es-support-agent.onrender.com) [![Tests](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml) [![GitHub stars](https://img.shields.io/github/stars/Yuzhanbo-98/es-support-agent?logo=github)](https://github.com/Yuzhanbo-98/es-support-agent/stargazers) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+
+**Um agente de atendimento com IA, em espanhol, para lojas [Shopify](https://www.shopify.com) de vendedores chineses do comércio internacional.**
+
+> Avaliado em uma loja de desenvolvimento real da Shopify: **99%** de acerto em 32 casos escritos à mão (95/96). Em perguntas sobre pedidos (consulta, devolução, reembolso, cancelamento): **7/7**; a IA nativa do Shopify Inbox fez 1/7.
+
+> Projeto irmão: [ShopLens](https://github.com/Yuzhanbo-98/shoplens-data-agent), um agente de análise de dados para o dono da mesma loja.
 
 > Tradução feita com ajuda de IA. Em caso de divergência, vale a [versão em inglês](README.md).
 
