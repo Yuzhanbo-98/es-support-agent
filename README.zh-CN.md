@@ -26,7 +26,7 @@
    # Windows（PowerShell）：
    .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
-   python -m pytest -q          # 应该显示 24 passed
+   python -m pytest -q          # 应该显示 26 passed
    ```
 2. 申请至少一个模型的 API key（DeepSeek 最便宜；Gemini 有免费额度），在文件夹里新建 `.env`，写一行，例如：
    ```
@@ -56,7 +56,7 @@ es_agent/
 data/mock_store.json   模拟的中国卖家店铺（5 个商品、政策、3 个订单）
 evals/cases.jsonl      32 条评测用例（es-ES / es-MX / es-AR / es-CO / Spanglish / 攻击类）
 evals/run_evals.py     评测脚本（规则检查 + 可选的模型评审）
-tests/                 24 个单元测试（不需要 API key）
+tests/                 26 个单元测试（不需要 API key）
 ```
 
 ## 跑起来

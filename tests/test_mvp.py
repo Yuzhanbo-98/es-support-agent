@@ -308,6 +308,20 @@ def test_register_hint():
     assert register_hint(["Si abro el pañuelo, ¿lo puedo devolver?"]) == ""
 
 
+def test_register_hint_sabes_is_not_voseo():
+    """"sabes" without an accent is the standard tú form; only "sabés" is voseo."""
+    from es_agent.agent import register_hint
+    assert "Spain" in register_hint(["¿Sabes si tenéis la talla M?"])
+    assert register_hint(["Hola, ¿sabes cuándo llega mi pedido?"]) == ""
+    assert "vos" in register_hint(["¿Vos sabés si hay talla L?"])
+    assert "vos" in register_hint(["¿Sabés si hay talla L?"])
+
+
+def test_register_hint_ustedes_means_usted():
+    from es_agent.agent import register_hint
+    assert "usted" in register_hint(["¿Ustedes tienen la mochila en negro?"])
+
+
 def test_widget_cors_and_rate_limit(shop):
     from es_agent.config import Config
     cfg = Config(rate_limit_per_10min=2)

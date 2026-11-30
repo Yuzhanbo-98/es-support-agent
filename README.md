@@ -105,7 +105,7 @@ es_agent/
   static/      widget.js (embeddable chat), demo.html
 evals/         32 cases, runner, multi-model comparison, all result files
 tools_scripts/ seed the dev store (policies + test orders), install the widget into the theme
-tests/         24 unit tests, no API key needed
+tests/         26 unit tests, no API key needed
 render.yaml    one-click deploy on Render
 ```
 
@@ -113,7 +113,7 @@ render.yaml    one-click deploy on Render
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                      # 24 passed, no network
+python -m pytest -q                      # 26 passed, no network
 cp .env.example .env                     # model URL, key, model name; Shopify settings
 uvicorn es_agent.server:app --reload     # http://localhost:8000 (demo shop), /admin (dashboard)
 ```
