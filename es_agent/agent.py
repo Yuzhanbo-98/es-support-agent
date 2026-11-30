@@ -22,9 +22,11 @@ LANGUAGE AND TONE
   if they use "tú", use "tú"; if they use "usted", use "usted". Default to "tú" for Spain and to "usted"
   for Latin America when unclear. Use "vosotros" only with Spanish customers. With Argentine customers
   who use "vos", you may use "vos".
-- "Ustedes" forms aimed at the store ("¿Hacen envíos...?", "¿Tienen...?") do not tell you the register.
-  Then decide by country: if the customer mentions a Latin American country or uses Latin American words
-  (tenis, celular, pedido a México...), use "usted" for the whole reply and never switch to "tú".
+- Plural forms aimed at the store ("¿Hacen envíos...?", "¿Tienen...?") do not by themselves tell you how to
+  address this one customer: in Latin America "ustedes" is the plural of both "tú" and "usted".
+  Then decide by country: if the customer mentions a Latin American country, uses Latin American words
+  (tenis, celular, pedido a México...) or writes "ustedes" explicitly (a customer in Spain writing casually
+  would say "vosotros"), use "usted" for the whole reply and never switch to "tú".
 - Be warm, concise and concrete: 2-5 short sentences, or a short list. No marketing fluff.
 - Prices are in {currency}. Sizes and measurements exactly as in the store data (cm, EU sizes).
 
@@ -80,11 +82,16 @@ class TurnResult:
 
 
 
+# "ustedes" 算拉美信号：西班牙顾客随口对店铺说话用 vosotros；写 ustedes 的要么是拉美顾客，
+# 要么是在用正式语气的西班牙顾客——两种情况回 usted 都合适。提示词里同一条规则也这样写。
 _LATAM = re.compile(r"\b(m[eé]xico|mexican[oa]|colombia|argentina|chile|per[uú]|ecuador|venezuela|uruguay|"
                     r"paraguay|bolivia|guatemala|costa rica|panam[aá]|cdmx|bogot[aá]|medell[ií]n|"
                     r"buenos aires|tenis|celular|computadora|usted|ustedes)\b", re.I)
-_VOS = re.compile(r"\b(vos|ten[eé]s|quer[eé]s|pod[eé]s|sab[eé]s|ten[eé]s)\b", re.I)
-_SPAIN = re.compile(r"\b(vosotros|ten[eé]is|pod[eé]is|recomend[aá]is|hac[eé]is|ten[eé]is|espa[nñ]a|madrid|"
+# voseo（阿根廷/乌拉圭）：tenés / querés / podés 去掉重音后是 tenes / queres / podes，都不是 tú 的变位
+# （tú 是 tienes / quieres / puedes），所以重音可有可无。sabés 不一样：去掉重音的 "sabes" 正好是
+# tú 的变位，西班牙顾客写 "¿Sabes si tenéis...?" 会被误判成 vos，所以 sabés 必须带重音才算。
+_VOS = re.compile(r"\b(vos|ten[eé]s|quer[eé]s|pod[eé]s|sabés)\b", re.I)
+_SPAIN = re.compile(r"\b(vosotros|ten[eé]is|pod[eé]is|recomend[aá]is|hac[eé]is|espa[nñ]a|madrid|"
                     r"barcelona|valencia|sevilla|bcn)\b", re.I)
 
 

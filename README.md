@@ -1,6 +1,14 @@
-# Spanish customer-service agent for Shopify
+# es-support-agent
 
-[中文说明](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-46E3B7?logo=render&logoColor=white)](https://es-support-agent.onrender.com) [![Tests](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Yuzhanbo-98/es-support-agent/actions/workflows/tests.yml) [![GitHub stars](https://img.shields.io/github/stars/Yuzhanbo-98/es-support-agent?logo=github)](https://github.com/Yuzhanbo-98/es-support-agent/stargazers) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+
+**A Spanish-language AI customer-service agent for [Shopify](https://www.shopify.com) stores run by Chinese cross-border sellers.**
+
+> Evaluated on a real Shopify development store: **99%** pass rate on 32 hand-written cases (95/96). On order questions (lookup, return, refund, cancel) it scores **7/7**; Shopify Inbox's built-in AI scores 1/7.
+
+> Sister project: [ShopLens](https://github.com/Yuzhanbo-98/shoplens-data-agent), a data-analysis agent for the owner of the same store.
 
 An AI support agent for Chinese sellers on Shopify who sell to Spanish-speaking customers in Spain and Latin America. Shoppers chat in Spanish (any variety, or mixed with English). The agent answers from **live store data**: products, sizes, stock, shipping, policies and order status. It never refunds or cancels on its own. Those requests become tickets that the seller approves in a **Chinese-language dashboard**, and the shopper gets a Spanish notification.
 
@@ -105,7 +113,7 @@ es_agent/
   static/      widget.js (embeddable chat), demo.html
 evals/         32 cases, runner, multi-model comparison, all result files
 tools_scripts/ seed the dev store (policies + test orders), install the widget into the theme
-tests/         24 unit tests, no API key needed
+tests/         26 unit tests, no API key needed
 render.yaml    one-click deploy on Render
 ```
 
@@ -113,7 +121,7 @@ render.yaml    one-click deploy on Render
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                      # 24 passed, no network
+python -m pytest -q                      # 26 passed, no network
 cp .env.example .env                     # model URL, key, model name; Shopify settings
 uvicorn es_agent.server:app --reload     # http://localhost:8000 (demo shop), /admin (dashboard)
 ```
