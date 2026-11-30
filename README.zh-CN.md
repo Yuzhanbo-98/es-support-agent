@@ -1,6 +1,6 @@
 # 西语客服 Agent · MVP
 
-[English README](README.md)
+[简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 这是给 Shopify 上中国卖家用的 AI 客服。顾客用西班牙语（包括西班牙、拉美的说法和英西混用）提问时，Agent 会实时读取店铺数据来回答，内容覆盖商品细节、尺码、库存、物流、退换货政策和订单状态。退款、退货、取消订单这类请求不会自动执行，而是生成工单，卖家在中文后台审批后才处理。
 

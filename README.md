@@ -1,6 +1,6 @@
 # Spanish customer-service agent for Shopify
 
-[中文说明](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 An AI support agent for Chinese sellers on Shopify who sell to Spanish-speaking customers in Spain and Latin America. Shoppers chat in Spanish (any variety, or mixed with English). The agent answers from **live store data**: products, sizes, stock, shipping, policies and order status. It never refunds or cancels on its own. Those requests become tickets that the seller approves in a **Chinese-language dashboard**, and the shopper gets a Spanish notification.
 
